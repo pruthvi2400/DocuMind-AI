@@ -26,7 +26,7 @@ class Document(BaseModel):
 class Source(BaseModel):
     page: int
     text: str
-    score: float
+    score: float | None = None
 
 
 class Library:
@@ -73,6 +73,33 @@ class Library:
     def remove(self, key: str) -> None:
         with self.lock:
             self.collection.delete(where={"id": key})
+
+    def passages(self, key: str) -> list[Source]:
+        """Read a selected document in order, including sections near the end."""
+        with self.lock:
+            data = self.collection.get(where={"id": key}, include=["metadatas", "documents"])
+        if not data["ids"]:
+            raise KeyError(key)
+        rows = zip(data["ids"], data["metadatas"], data["documents"])
+        return [
+            Source(page=meta["page"], text=text)
+            for _, meta, text in sorted(rows, key=lambda row: int(row[0].rsplit(":", 1)[1]))
+        ]
+
+    def opening(self, key: str) -> tuple[Document, list[Source]]:
+        """Fetch up to 16 chunks in reading order, including older indexes."""
+        ids = [f"{key}:{i}" for i in range(16)]
+        with self.lock:
+            rows = self.collection.get(ids=ids, include=["metadatas", "documents"])
+        by_id = dict(zip(rows["ids"], zip(rows["metadatas"], rows["documents"])))
+        doc = Document.model_validate(by_id[ids[0]][0])
+        passages = []
+        for chunk_id in ids:
+            if chunk_id in by_id:
+                meta, text = by_id[chunk_id]
+                passages.append(Source(page=meta["page"], text=text))
+        return doc, passages
+
 
     def search(self, key: str, question: str) -> list[Source]:
         with self.lock:

@@ -45,7 +45,7 @@ def best_excerpt(question: str, hits: list[Source]) -> Reply:
 
 def respond(question: str, hits: list[Source], mode: Literal["local", "gemini"]) -> Reply:
     # A conservative starting heuristic, not a probability of correctness.
-    hits = [h for h in hits if h.score >= 0.27][:3]
+    hits = [h for h in hits if h.score is not None and h.score >= 0.27][:3]
     if not hits:
         return Reply(answer="I couldn't find a relevant passage in this PDF.",
                      engine="Search", sources=[])
@@ -75,7 +75,7 @@ def respond(question: str, hits: list[Source], mode: Literal["local", "gemini"])
             return best_excerpt(question, hits).model_copy(update={"notice": notice})
         for h in hits:
             if len(output) >= 12 and output in normalize(h.text):
-                return Reply(answer=output, engine="Qwen · verified quote",
+                return Reply(answer=output, engine="Qwen · text match",
                              sources=[h], notice=notice)
         notice += "Qwen's answer could not be verified."
     except Exception as exc:
