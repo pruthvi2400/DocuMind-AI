@@ -25,6 +25,17 @@ try {
     await page.locator("article summary").first().innerText(),
     /Page 1/,
   );
+  const nextRequest = page.waitForRequest((r) => r.url().endsWith("/chat"));
+  await page.getByLabel("Question", {exact: true}).fill("Does that limit apply per PDF?");
+  await page.getByLabel("Send question").click();
+  const follow = (await nextRequest).postDataJSON();
+  assert.equal(follow.history.length, 1);
+  assert.equal(follow.history[0].question, question);
+  assert.equal(follow.history[0].document_id, follow.document_id);
+  await page.locator("article").nth(1).waitFor();
+  console.log("Follow-up:", await page.locator("article").nth(1).innerText());
+  await page.getByLabel("New chat").click();
+  assert.equal(await page.locator("article").count(), 0);
   await page.reload();
   await page.getByText(question).waitFor();
   await page.setViewportSize({ width: 390, height: 844 });

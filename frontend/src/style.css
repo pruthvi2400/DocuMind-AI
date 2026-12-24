@@ -585,3 +585,5 @@ details[open] .hide-text {
 details[open] summary svg:last-child {
   transform: rotate(180deg);
 }
+
+.byline small { min-width: 0; overflow-wrap: anywhere; }

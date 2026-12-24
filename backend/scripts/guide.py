@@ -18,8 +18,8 @@ for number, (heading, lines) in enumerate([
         "MiniLM converts text into vectors for semantic search.",
         "ChromaDB stores the text and vectors in a local database.",
         "Local mode uses Qwen and keeps document processing on this PC.",
-        "Gemini mode sends the question and retrieved text to Google.",
-        "A failed cloud request falls back to local processing.",
+        "Gemini receives your question, recent chat and selected PDF text.",
+        "This may include the full text of a short PDF.",
         "Removing a document from the library leaves the original file intact.",
     ]),
 ], 1):

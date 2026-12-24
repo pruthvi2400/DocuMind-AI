@@ -53,7 +53,7 @@ function Exchange({ item }) {
     <article>
       <div className="question">{item.q}</div>
       <div className="byline">
-        <Mark /> DocuMind <small>{item.engine}</small>
+        <Mark /> DocuMind <small>{[item.engine, item.strategy].filter(Boolean).join(" · ")}</small>
       </div>
       <div className="answer">{item.answer}</div>
       {item.notice && <p className="notice">{item.notice}</p>}
@@ -169,7 +169,16 @@ function App() {
       const reply = await api("/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: q, document_id: active, mode }),
+        body: JSON.stringify({
+          question: q,
+          document_id: active,
+          mode,
+          history: messages.slice(-3).map((turn) => ({
+            document_id: active,
+            question: turn.q,
+            answer: turn.answer.slice(0, 800),
+          })),
+        }),
       });
       setHistory({ ...history, [active]: [...messages, { q, ...reply }] });
       setDraft("");
@@ -180,7 +189,7 @@ function App() {
     if (
       value === "gemini" &&
       !window.confirm(
-        "Send each question and up to three matching passages to Google Gemini for this document?",
+        "Use Google Gemini for this PDF? Each question sends the full text of a short PDF or selected passages of a long one, plus up to three recent exchanges including earlier local replies.",
       )
     )
       return;
@@ -455,7 +464,7 @@ function App() {
           <small>
             {mode === "local"
               ? "Local processing on this device"
-              : "Gemini receives your question and selected passages"}{" "}
+              : "Gemini receives PDF text, recent chat and your question"}{" "}
             · Check answers against sources
           </small>
         </footer>
@@ -463,21 +472,20 @@ function App() {
       <dialog ref={help}>
         <h2>How it works</h2>
         <p>
-          Upload a text PDF. DocuMind divides pages into overlapping passages,
-          then uses MiniLM to find matches for each question.
-        </p>
-        <p>
-          Local AI asks Qwen for a quote and checks it against the text. If it
-          can’t verify one, MiniLM looks for a relevant source excerpt. A
-          matching quote can still miss the point.
-        </p>
-        <p>
-          Each question stands alone. Chats last until refresh. Your library
-          persists in a local database. Remove a file with the trash icon to
-          delete its indexed text.
-        </p>
-        <p>
-          Gemini requires a key in backend/.env and sends context to Google only
+          Upload a text PDF. Short documents fit in the prompt. Longer ones
+            use semantic and keyword search to find supporting passages.
+          </p>
+          <p>
+            Local mode uses Qwen and direct document lookups. Open the page
+            references to check facts. Citations can still be incomplete.
+          </p>
+          <p>
+            Each PDF has its own chat. Up to three recent exchanges help with
+            follow-up questions. New chat clears this conversation. Refresh
+            clears chats, while indexed documents remain on this computer.
+          </p>
+          <p>
+            Gemini requires a key in backend/.env and sends context to Google only
           when selected.{" "}
           <a href="/app/Quick%20guide.pdf" target="_blank" rel="noreferrer">
             Open sample PDF

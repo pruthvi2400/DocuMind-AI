@@ -11,12 +11,12 @@ class AnswerTests(unittest.TestCase):
     @patch("app.services.rag.gemini")
     @patch("app.services.rag.local_model.generate")
     def test_local_only(self, generate, cloud):
-        generate.return_value = "The cap is 17 days."
+        generate.return_value = '{"answer":"The cap is 17 days.","citations":[1]}'
         reply = respond("What is the cap?", self.sources, "local")
         self.assertEqual(reply.sources[0].page, 4)
-        self.assertEqual(reply.answer, generate.return_value)
+        self.assertEqual(reply.answer, "The cap is 17 days.")
         cloud.assert_not_called()
-        generate.return_value = "The cap is 70 days."
+        generate.return_value = '{"answer":"The cap is 70 days.","citations":[1]}'
         reply = respond("Cap?", self.sources, "local")
         self.assertNotIn("70", reply.answer)
         self.assertTrue(reply.engine.startswith("Source"))

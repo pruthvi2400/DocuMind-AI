@@ -101,7 +101,7 @@ class Library:
         return doc, passages
 
 
-    def search(self, key: str, question: str) -> list[Source]:
+    def search(self, key: str, question: str, limit: int = 4) -> list[Source]:
         with self.lock:
             info = self.collection.get(ids=[key + ":0"], include=["metadatas"])
             if not info["ids"]:
@@ -109,7 +109,7 @@ class Library:
             count = info["metadatas"][0]["chunks"]
             results = self.collection.query(
                 query_embeddings=[encoder()([question])[0].tolist()],
-                where={"id": key}, n_results=min(count, 4),
+                where={"id": key}, n_results=min(count, limit),
                 include=["metadatas", "documents", "distances"],
             )
         return [

@@ -11,6 +11,8 @@ class Settings(BaseSettings):
     DOCUMIND_DATA: Path = Path(os.getenv("LOCALAPPDATA", Path.home())) / "DocuMind" / "index"
     LOCAL_AI_DIR: Path = Path("D:/iampr/PowerGuard/local-ai")
     LOCAL_MODEL: str = "qwen2.5-0.5b-instruct-q4_k_m.gguf"
+    PREFERRED_MODEL: Path = Path("D:/iampr/DocuMind-AI/models/qwen2.5-3b-instruct-q4_k_m.gguf")
+    LOCAL_DEVICE: str = "Vulkan1"
     LOCAL_PORT: int = 18943
 
     model_config = SettingsConfigDict(

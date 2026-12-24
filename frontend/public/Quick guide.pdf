@@ -81,7 +81,7 @@ endobj
 endobj
 7 0 obj
 <<
-/Length 768
+/Length 765
 >>
 stream
 0.05 0.37 0.32 rg 50 710 512 3 re f
@@ -91,8 +91,8 @@ BT /F2 26 Tf 50 630 Td (Local search and privacy) Tj ET
 BT /F1 14 Tf 50 564 Td (MiniLM converts text into vectors for semantic search.) Tj ET
 BT /F1 14 Tf 50 517 Td (ChromaDB stores the text and vectors in a local database.) Tj ET
 BT /F1 14 Tf 50 470 Td (Local mode uses Qwen and keeps document processing on this PC.) Tj ET
-BT /F1 14 Tf 50 423 Td (Gemini mode sends the question and retrieved text to Google.) Tj ET
-BT /F1 14 Tf 50 376 Td (A failed cloud request falls back to local processing.) Tj ET
+BT /F1 14 Tf 50 423 Td (Gemini receives your question, recent chat and selected PDF text.) Tj ET
+BT /F1 14 Tf 50 376 Td (This may include the full text of a short PDF.) Tj ET
 BT /F1 14 Tf 50 329 Td (Removing a document from the library leaves the original file intact.) Tj ET
 endstream
 endobj
@@ -113,5 +113,5 @@ trailer
 /Info 1 0 R
 >>
 startxref
-2243
+2240
 %%EOF

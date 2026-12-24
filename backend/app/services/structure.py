@@ -86,7 +86,7 @@ def header_name(first: str) -> str | None:
 BULLET = re.compile(r"^(?:[•◦▪●‣*–-]|\d+[.)])\s*")
 STACK = re.compile(
     r"\s+(?:[|–—]|-\s|(?:tech stack|technologies|github|live demo)\b|"
-    r"(?:react(?:\.js)?|node\.js|express\.js|next\.js|python|java|"
+    r"(?:react(?:\.?js)?|node\.?js|express\.?js|next\.?js|python|java|"
     r"javascript|typescript|django|fastapi|flask|angular|flutter|"
     r"mongodb|spring boot|html|sql|pytorch|tensorflow)(?=,|\s+[/+|]))",
     re.I,
