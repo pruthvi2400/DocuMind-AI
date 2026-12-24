@@ -1,0 +1,117 @@
+%PDF-1.3
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 2
+/Kids [ 4 0 R 6 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+>>
+/F2 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 5 0 R
+>>
+endobj
+5 0 obj
+<<
+/Length 715
+>>
+stream
+0.05 0.37 0.32 rg 50 710 512 3 re f
+BT /F2 11 Tf 50 730 Td (DOCUMIND AI    /    QUICK GUIDE                                     01   /   02) Tj ET
+BT /F2 26 Tf 50 630 Td (Uploading documents) Tj ET
+0.12 0.18 0.16 rg
+BT /F1 14 Tf 50 564 Td (The maximum upload size is 10 MiB per PDF.) Tj ET
+BT /F1 14 Tf 50 517 Td (Upload text-based PDF files from the Library panel.) Tj ET
+BT /F1 14 Tf 50 470 Td (Scanned pages need optical character recognition before upload.) Tj ET
+BT /F1 14 Tf 50 423 Td (Password-protected PDFs are unsupported.) Tj ET
+BT /F1 14 Tf 50 376 Td (Blank pages retain their original place in the page numbering.) Tj ET
+BT /F1 14 Tf 50 329 Td (Each question searches only the selected document.) Tj ET
+endstream
+endobj
+6 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+>>
+/F2 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 7 0 R
+>>
+endobj
+7 0 obj
+<<
+/Length 768
+>>
+stream
+0.05 0.37 0.32 rg 50 710 512 3 re f
+BT /F2 11 Tf 50 730 Td (DOCUMIND AI    /    QUICK GUIDE                                     02   /   02) Tj ET
+BT /F2 26 Tf 50 630 Td (Local search and privacy) Tj ET
+0.12 0.18 0.16 rg
+BT /F1 14 Tf 50 564 Td (MiniLM converts text into vectors for semantic search.) Tj ET
+BT /F1 14 Tf 50 517 Td (ChromaDB stores the text and vectors in a local database.) Tj ET
+BT /F1 14 Tf 50 470 Td (Local mode uses Qwen and keeps document processing on this PC.) Tj ET
+BT /F1 14 Tf 50 423 Td (Gemini mode sends the question and retrieved text to Google.) Tj ET
+BT /F1 14 Tf 50 376 Td (A failed cloud request falls back to local processing.) Tj ET
+BT /F1 14 Tf 50 329 Td (Removing a document from the library leaves the original file intact.) Tj ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000054 00000 n 
+0000000119 00000 n 
+0000000168 00000 n 
+0000000413 00000 n 
+0000001179 00000 n 
+0000001424 00000 n 
+trailer
+<<
+/Size 8
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+2243
+%%EOF

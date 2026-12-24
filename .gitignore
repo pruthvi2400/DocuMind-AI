@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Environment variables
+.env
+backend/.env
+
+# Vector database
+chroma_db/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+# Local-only settings, models and artifacts
+.env.*
+!.env.example
+*.gguf
+*.onnx
+*.log
+*.sqlite3
+backend/.pytest_cache/
